@@ -1,11 +1,24 @@
 import Typography from '@mui/material/Typography'
 import { Outlet } from "react-router";
-
+import Button from '@mui/material/Button'
+import AddIcon from '@mui/icons-material/AddCircle';
+import IconButton from '@mui/material/IconButton'
+import Menu from '@mui/icons-material/Menu';
 export default function Root() {
   return (
     <div>
-    <Typography gutterBottom noWrap component="h1" variant="h1" color="initial">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel, quibusdam quas dignissimos pariatur eos optio non reiciendis quos itaque amet, rem officiis? Ab sequi necessitatibus similique deserunt laudantium autem quam?</Typography>
-      <h1>heelo</h1>
+    <Typography 
+    color="secondary"
+   variant="h4">MUI</Typography>
+
+   <Button sx={{display:"flex", mr:"auto", ml:"auto"}}
+   endIcon={<AddIcon/>} variant="outlined" color="primary">
+     click
+   </Button>
+
+   <IconButton color="success" size='large'>
+     <Menu  fontSize="large"/>
+   </IconButton>
        <Outlet />
     </div>
   )
