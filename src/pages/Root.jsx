@@ -1,12 +1,6 @@
 import Typography from '@mui/material/Typography'
 import { Outlet } from "react-router";
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import { Link } from '@mui/material';
+import {AppBar,Toolbar, Avatar, Link} from '@mui/material';
 
 export default function Root() {
   return (
@@ -16,8 +10,10 @@ export default function Root() {
           {/* <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Expenses
           </Typography> */}
-          <Link href="/" underline="none" sx={{ flexGrow: 1 }} color="inherit">Expenses</Link>
-          <Button color="inherit">Login</Button>
+          <Link href="/" underline="none" sx={{ flexGrow: 1, 
+            "&:hover": {textDecoration:"underline", fontSize:"18px"} }} color="inherit">Expenses</Link>
+          <Typography color="inherit" variant="body1" sx={{mr:"6px"}}>Malak</Typography>
+          <Avatar alt="user image" src="./images/user.webp" />
    </Toolbar>  
       </AppBar>
 
