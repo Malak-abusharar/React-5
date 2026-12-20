@@ -1,4 +1,4 @@
-import {Toolbar} from '@mui/material';
+import { Toolbar} from '@mui/material';
 import Drawer from '@mui/material/Drawer';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
@@ -11,7 +11,10 @@ import PaidIcon from '@mui/icons-material/Paid';
 import AddIcon from '@mui/icons-material/AddCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
+import { useNavigate } from "react-router";
+
 export default function Drawerr({drawerWidth}) {
+   let navigate = useNavigate();
   return (
 <Drawer
         sx={{
@@ -29,7 +32,10 @@ export default function Drawerr({drawerWidth}) {
         <Divider />
           <List>
           <ListItem disablePadding>
-            <ListItemButton>
+            <ListItemButton onClick={() => {
+              navigate("/")
+            }
+            }>
               <ListItemIcon>
                 <PaidIcon />
               </ListItemIcon>
@@ -37,7 +43,10 @@ export default function Drawerr({drawerWidth}) {
             </ListItemButton>
           </ListItem>
             <ListItem disablePadding>
-            <ListItemButton>
+            <ListItemButton onClick={() => {
+              navigate("add")
+            }
+            }>
               <ListItemIcon>
                 <AddIcon />
               </ListItemIcon>
