@@ -1,24 +1,26 @@
 import Typography from '@mui/material/Typography'
 import { Outlet } from "react-router";
-import Button from '@mui/material/Button'
-import AddIcon from '@mui/icons-material/AddCircle';
-import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/icons-material/Menu';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import { Link } from '@mui/material';
+
 export default function Root() {
   return (
     <div>
-    <Typography 
-    color="secondary"
-   variant="h4">MUI</Typography>
+       <AppBar position="static">
+       <Toolbar> 
+          {/* <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            Expenses
+          </Typography> */}
+          <Link href="/" underline="none" sx={{ flexGrow: 1 }} color="inherit">Expenses</Link>
+          <Button color="inherit">Login</Button>
+   </Toolbar>  
+      </AppBar>
 
-   <Button sx={{display:"flex", mr:"auto", ml:"auto"}}
-   endIcon={<AddIcon/>} variant="outlined" color="primary">
-     click
-   </Button>
-
-   <IconButton color="success" size='large'>
-     <Menu  fontSize="large"/>
-   </IconButton>
        <Outlet />
     </div>
   )
