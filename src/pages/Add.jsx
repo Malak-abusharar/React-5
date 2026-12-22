@@ -1,8 +1,16 @@
-import { Box, InputAdornment, TextField } from "@mui/material";
-
+import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
+import { indigo } from "@mui/material/colors";
+import ArrowIcon from '@mui/icons-material/ArrowForward';
+const ColorButton = styled(Button)(({ theme }) => ({
+  color: theme.palette.getContrastText(indigo[500]),
+  backgroundColor: indigo[500],
+  '&:hover': {
+    backgroundColor: indigo[700],
+  },
+}));
 export default function Add() {
   return (
-    <Box component="form" className="border"
+    <Box component="form"
     sx={{width:"400px"}}>
          <TextField
          fullWidth={true}
@@ -27,6 +35,8 @@ export default function Add() {
           }}
           variant="filled"
         />
+           <ColorButton variant="contained"
+           sx={{ml:"300px", mt:"10px"}}>Submit<ArrowIcon/> </ColorButton>
     </Box>
   )
 }
