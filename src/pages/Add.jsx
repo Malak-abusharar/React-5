@@ -6,6 +6,7 @@ const ColorButton = styled(Button)(({ theme }) => ({
   backgroundColor: theme.palette.primary.main,
   '&:hover': {
     backgroundColor: theme.palette.primary.light,
+    scale:"0.9"
   },
 }));
 export default function Add() {
