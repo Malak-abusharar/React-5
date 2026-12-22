@@ -4,9 +4,12 @@ import {
   Route,
   RouterProvider,
 } from "react-router-dom";
+import { ThemeProvider, createTheme } from '@mui/material/styles';
 import Root from "./pages/Root";
 import Expeness from "./pages/Expeness";
 import Add from "./pages/Add";
+import { CssBaseline } from "@mui/material";
+import { pink } from "@mui/material/colors";
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Root />}>
@@ -15,9 +18,20 @@ const router = createBrowserRouter(
     </Route>
   )
 );
-
+const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+    primary: {main: pink[500], light: pink[200]}
+  },
+});
 function App() {
-  return <RouterProvider router={router}/>;
+  return(
+   <ThemeProvider theme={darkTheme}>
+    <CssBaseline />
+<RouterProvider router={router}/>
+   </ThemeProvider>
+
+  ) 
 
 }
 
