@@ -1,4 +1,4 @@
-import { Button, IconButton, Toolbar, useTheme} from '@mui/material';
+import { IconButton, useTheme} from '@mui/material';
 import Drawer from '@mui/material/Drawer';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
@@ -11,10 +11,12 @@ import PaidIcon from '@mui/icons-material/Paid';
 import AddIcon from '@mui/icons-material/AddCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from '@mui/icons-material';
 
 export default function Drawerr({drawerWidth, setMyMode}) {
+  const locate = useLocation();
+  console.log(locate.pathname);
    let navigate = useNavigate();
    const theme = useTheme();
   return (
@@ -41,7 +43,10 @@ onClick={() => {
 </IconButton>
 </ListItem>
         <Divider />
-          <ListItem disablePadding>
+          <ListItem disablePadding
+          sx={{
+// @ts-ignore
+          bgcolor:locate.pathname === "/"? theme.palette.malak.main : null}}>
             <ListItemButton onClick={() => {
               navigate("/")
             }
@@ -52,7 +57,10 @@ onClick={() => {
               <ListItemText primary="Expenese" />
             </ListItemButton>
           </ListItem>
-            <ListItem disablePadding>
+            <ListItem disablePadding
+            sx={{bgcolor: locate.pathname === "/add"?
+// @ts-ignore
+theme.palette.malak.main : null} }>
             <ListItemButton onClick={() => {
               navigate("add")
             }
