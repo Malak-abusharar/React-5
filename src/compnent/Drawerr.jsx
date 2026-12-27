@@ -35,6 +35,7 @@ export default function Drawerr({drawerWidth, setMyMode}) {
               sx={{display:"flex", justifyContent:"center", mb:"15px"}}>
               <IconButton color="inherit"
 onClick={() => {
+  localStorage.setItem("currentMode", theme.palette.mode === "dark" ? "light" : "dark")
  setMyMode(theme.palette.mode === "light" ? "dark" : "light")}}>
 {theme.palette.mode === 'dark' ? <Brightness7 sx={{color: "yellow"}}/> : <Brightness4 />}
 </IconButton>

@@ -7,7 +7,10 @@ import { pink } from "@mui/material/colors";
 import { ThemeProvider } from '@mui/material/styles';
 const drawerWidth = 240;
 export default function Root() {
-    const [myMode, setMyMode] = useState("light");
+    const [myMode, setMyMode] = useState(
+      localStorage.getItem("currentMode") === null?
+"dark" : localStorage.getItem("currentMode") === "light"?
+"light" : "dark");
     const darkTheme = createTheme({
     palette: {
       // @ts-ignore
