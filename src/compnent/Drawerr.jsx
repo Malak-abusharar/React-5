@@ -1,4 +1,4 @@
-import { Button, Toolbar, useTheme} from '@mui/material';
+import { Button, IconButton, Toolbar, useTheme} from '@mui/material';
 import Drawer from '@mui/material/Drawer';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
@@ -12,6 +12,7 @@ import AddIcon from '@mui/icons-material/AddCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { useNavigate } from "react-router";
+import { Brightness4, Brightness7 } from '@mui/icons-material';
 
 export default function Drawerr({drawerWidth, setMyMode}) {
    let navigate = useNavigate();
@@ -29,15 +30,16 @@ export default function Drawerr({drawerWidth, setMyMode}) {
         variant="permanent"
         anchor="left"
       >
-        <Button variant="text" color="primary"
-        onClick={() => {
-          setMyMode(theme.palette.mode === "light" ? "dark" : "light")
-        }}>
-          {theme.palette.mode === "light" ? "light" : "dark"}
-        </Button>
-        {/* <Toolbar /> */}
-        <Divider />
           <List>
+              <ListItem disablePadding
+              sx={{display:"flex", justifyContent:"center", mb:"15px"}}>
+              <IconButton color="inherit"
+onClick={() => {
+ setMyMode(theme.palette.mode === "light" ? "dark" : "light")}}>
+{theme.palette.mode === 'dark' ? <Brightness7 sx={{color: "yellow"}}/> : <Brightness4 />}
+</IconButton>
+</ListItem>
+        <Divider />
           <ListItem disablePadding>
             <ListItemButton onClick={() => {
               navigate("/")
