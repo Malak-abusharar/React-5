@@ -22,6 +22,7 @@ export default function Drawerr({drawerWidth, setMyMode}) {
   return (
 <Drawer
         sx={{
+          display: {xs: "none", sm:"block"},
           width: `${drawerWidth}px`,
           flexShrink: 0,
           '& .MuiDrawer-paper': {
