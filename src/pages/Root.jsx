@@ -30,14 +30,16 @@ export default function Root() {
           }),
     },
   });
+  const [Display, setDisplay] = useState("none");
   return (
     <ThemeProvider theme={darkTheme}>
           <CssBaseline />
     <div>
-<Appbar drawerWidth={drawerWidth}/>
-<Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode}/>
-    <Box component="main"
-    sx={{ml:`${drawerWidth}px`, display:"flex", justifyContent:"center", mt:"50px"}}>
+<Appbar drawerWidth={drawerWidth} setDisplay={setDisplay}/>
+<Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode} Display={Display}/>
+    <Box className="border"
+    component="main" 
+    sx={{ml:{sm: `${drawerWidth}px` }, display:"flex", justifyContent:"center", mt:"50px"}}>
          <Outlet />
     </Box>
     </div>
