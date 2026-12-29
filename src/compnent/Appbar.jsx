@@ -1,7 +1,7 @@
 import Typography from '@mui/material/Typography'
 import {AppBar,Toolbar, Avatar, Link, IconButton} from '@mui/material';
 import MenuIcon from "@mui/icons-material/Menu";
-export default function Appbar({setDisplay, drawerWidth}) {
+export default function Appbar({showDrawer, drawerWidth}) {
   return (
        <AppBar
   sx={{
@@ -11,9 +11,10 @@ export default function Appbar({setDisplay, drawerWidth}) {
   position="static"
 >
        <Toolbar> 
-        <IconButton sx={{display: {sm: "none"}, color:"inherit"}}
+        <IconButton sx={{display: {sm: "none"}, color:"inherit" , mr:"10px"}}
         onClick={() => {
-setDisplay("block")}}>
+        showDrawer()
+          }}>
           <MenuIcon/></IconButton>
           <Link href="/" underline="none" sx={{ flexGrow: 1, 
             "&:hover": {textDecoration:"underline", fontSize:"18px"} }} color="inherit">

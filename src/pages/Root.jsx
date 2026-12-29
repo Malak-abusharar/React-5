@@ -31,12 +31,22 @@ export default function Root() {
     },
   });
   const [Display, setDisplay] = useState("none");
+  const [typeDrawer, setTypeDisplay] = useState("permanent");
+  const showDrawer = () => {
+      setTypeDisplay("temporary")
+          setDisplay("block")
+  }
+    const hideDrawer = () => {
+    setTypeDisplay("permanent");
+setDisplay("none");
+  }
+
   return (
     <ThemeProvider theme={darkTheme}>
           <CssBaseline />
     <div>
-<Appbar drawerWidth={drawerWidth} setDisplay={setDisplay}/>
-<Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode} Display={Display}/>
+<Appbar drawerWidth={drawerWidth} showDrawer={showDrawer}/>
+<Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode} Display={Display} typeDrawer={typeDrawer} hideDrawer={hideDrawer}/>
     <Box className="border"
     component="main" 
     sx={{ml:{sm: `${drawerWidth}px` }, display:"flex", justifyContent:"center", mt:"50px"}}>

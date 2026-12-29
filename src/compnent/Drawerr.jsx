@@ -14,7 +14,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from '@mui/icons-material';
 
-export default function Drawerr({Display, drawerWidth, setMyMode}) {
+export default function Drawerr({hideDrawer, Display, drawerWidth, setMyMode, typeDrawer}) {
   const locate = useLocation();
   console.log(locate.pathname);
    let navigate = useNavigate();
@@ -30,8 +30,12 @@ export default function Drawerr({Display, drawerWidth, setMyMode}) {
             boxSizing: 'border-box',
           },
         }}
-        variant="permanent"
+        variant= {typeDrawer}
         anchor="left"
+        open={true}
+onClose={() => {
+hideDrawer()
+}}
       >
           <List>
               <ListItem disablePadding
