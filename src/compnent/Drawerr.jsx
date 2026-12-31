@@ -15,6 +15,12 @@ import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from '@mui/icons-material';
 
 export default function Drawerr({hideDrawer, Display, drawerWidth, setMyMode, typeDrawer}) {
+  const listItem = [
+    {text:"Expenese", icon:<PaidIcon /> ,path:"/"},
+    {text:"Add", icon:<AddIcon /> ,path:"/add"},
+    {text:"Profile", icon:<AccountCircleIcon /> ,path:"/profile"},
+    {text:"Settings", icon:<SettingsIcon /> ,path:"/settings"},
+  ]
   const locate = useLocation();
   console.log(locate.pathname);
    let navigate = useNavigate();
@@ -48,50 +54,26 @@ onClick={() => {
 </IconButton>
 </ListItem>
         <Divider />
-          <ListItem disablePadding
+{listItem.map((item) => {
+  return(
+            <ListItem key={item.text} disablePadding
           sx={{
 // @ts-ignore
-          bgcolor:locate.pathname === "/"? theme.palette.malak.main : null}}>
+          bgcolor:locate.pathname === item.path? theme.palette.malak.main : null}}>
             <ListItemButton onClick={() => {
-              navigate("/")
+              navigate(item.path)
             }
             }>
               <ListItemIcon>
-                <PaidIcon />
+                {item.icon}
               </ListItemIcon>
-              <ListItemText primary="Expenese" />
+              <ListItemText primary={item.text} />
             </ListItemButton>
           </ListItem>
-            <ListItem disablePadding
-            sx={{bgcolor: locate.pathname === "/add"?
-// @ts-ignore
-theme.palette.malak.main : null} }>
-            <ListItemButton onClick={() => {
-              navigate("add")
-            }
-            }>
-              <ListItemIcon>
-                <AddIcon />
-              </ListItemIcon>
-              <ListItemText primary="Add" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                <AccountCircleIcon />
-              </ListItemIcon>
-              <ListItemText primary="Profile" />
-            </ListItemButton>
-          </ListItem>
-          <ListItem disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                <SettingsIcon />
-              </ListItemIcon>
-              <ListItemText primary="Settings" />
-            </ListItemButton>
-          </ListItem>
+  )
+}
+)}
+
           <ListItem disablePadding>
             <ListItemButton>
               <ListItemIcon>
